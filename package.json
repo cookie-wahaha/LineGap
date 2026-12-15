@@ -8,11 +8,11 @@
   "private": true,
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/liupo/linegap.git"
+    "url": "git+https://github.com/cookie-wahaha/LineGap.git"
   },
-  "homepage": "https://github.com/liupo/linegap#readme",
+  "homepage": "https://github.com/cookie-wahaha/LineGap#readme",
   "bugs": {
-    "url": "https://github.com/liupo/linegap/issues"
+    "url": "https://github.com/cookie-wahaha/LineGap/issues"
   },
   "scripts": {
     "dev": "electron-vite dev",
