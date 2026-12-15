@@ -9,7 +9,6 @@ import { registerShellMenus } from './shell-integration'
 import { createHistoryStore } from './history'
 import { registerIpcHandlers } from './ipc'
 import { installAssetProtocol, registerAssetScheme } from './markdown-assets'
-import { migrateLegacyUserData } from './migrate'
 import { createSettingsStore } from './settings'
 import { createFileWatcher } from './watcher'
 import { createMainWindow } from './window'
@@ -22,9 +21,6 @@ const userDataDir = userDataOverride
 app.setName(USER_DATA_DIR_NAME)
 app.setPath('userData', userDataDir)
 
-if (!userDataOverride) {
-  migrateLegacyUserData(app.getPath('appData'), userDataDir)
-}
 if (process.platform === 'win32') {
   app.setAppUserModelId(APP_ID)
 }
