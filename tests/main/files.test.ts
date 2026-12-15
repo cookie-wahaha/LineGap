@@ -103,7 +103,7 @@ describe('readMarkdownFile / saveMarkdownFile', () => {
     expect(result.mtimeMs).toBeGreaterThan(0)
   })
 
-  it('原子保存并保留编码与换行', async () => {
+  it('直接保存并保留编码与换行', async () => {
     const dir = await tempDir()
     const file = join(dir, 'b.md')
     await writeFile(file, '# 旧', 'utf8')

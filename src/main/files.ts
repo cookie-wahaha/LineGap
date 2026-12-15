@@ -1,6 +1,6 @@
 import { promises as fs } from 'node:fs'
 import type { Stats } from 'node:fs'
-import { basename, dirname, isAbsolute, join } from 'node:path'
+import { basename, isAbsolute } from 'node:path'
 import iconv from 'iconv-lite'
 import type {
   DecodedFile,
@@ -11,8 +11,6 @@ import type {
   SaveFileRequest,
   SaveFileResult
 } from '@shared/types'
-
-let tempSequence = 0
 
 export class FileOperationError extends Error {
   readonly code: FileErrorCode
@@ -235,16 +233,19 @@ export async function saveMarkdownFile(request: SaveFileRequest): Promise<SaveFi
       throw new FileOperationError('roundtrip', '内容无法用当前编码完整保存，已取消写入')
     }
 
-    const tempPath = join(
-      dirname(path),
-      `.${basename(path)}.${process.pid}.${Date.now()}.${tempSequence++}.tmp`
-    )
-
     try {
-      await fs.writeFile(tempPath, encoded)
-      await fs.rename(tempPath, path)
+      if (current) {
+        const handle = await fs.open(path, 'r+')
+        try {
+          await handle.truncate(0)
+          await handle.writeFile(encoded)
+        } finally {
+          await handle.close()
+        }
+      } else {
+        await fs.writeFile(path, encoded)
+      }
     } catch (error) {
-      await fs.rm(tempPath, { force: true }).catch(() => undefined)
       throw new FileOperationError('io', `保存文件失败：${(error as Error).message}`)
     }
 
