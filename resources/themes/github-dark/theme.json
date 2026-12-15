@@ -1,0 +1,10 @@
+{
+  "id": "github-dark",
+  "name": "深空",
+  "author": "liupo",
+  "version": "1.0.0",
+  "dark": true,
+  "description": "GitHub 风格的深色主题",
+  "background": "#0d1117",
+  "swatch": ["#0d1117", "#e6edf3", "#2f81f7"]
+}

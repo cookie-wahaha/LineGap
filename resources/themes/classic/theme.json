@@ -1,0 +1,10 @@
+{
+  "id": "classic",
+  "name": "经典",
+  "author": "liupo",
+  "version": "1.0.0",
+  "dark": false,
+  "description": "参考 editor.md 的经典阅读样式",
+  "background": "#fefefe",
+  "swatch": ["#fefefe", "#333333", "#1980e6"]
+}

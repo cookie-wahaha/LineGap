@@ -1,0 +1,18 @@
+!macro customUnInstall
+  DeleteRegKey HKCU "Software\Classes\DesktopBackground\Shell\LineGapNewMarkdown"
+  DeleteRegKey HKCU "Software\Classes\DesktopBackground\Shell\LineGapNewText"
+  DeleteRegKey HKCU "Software\Classes\Directory\Background\shell\LineGapNewMarkdown"
+  DeleteRegKey HKCU "Software\Classes\Directory\Background\shell\LineGapNewText"
+  DeleteRegKey HKCU "Software\Classes\Directory\shell\LineGapNewMarkdown"
+  DeleteRegKey HKCU "Software\Classes\Directory\shell\LineGapNewText"
+  DeleteRegValue HKCU "Software\RegisteredApplications" "LineGap"
+  DeleteRegKey HKCU "Software\LineGap"
+  DeleteRegKey HKCU "Software\Classes\LineGap.Markdown"
+  DeleteRegKey HKCU "Software\Classes\LineGap.Text"
+  DeleteRegKey HKCU "Software\Classes\Applications\行隙.exe"
+  DeleteRegValue HKCU "Software\Classes\.md\OpenWithProgids" "LineGap.Markdown"
+  DeleteRegValue HKCU "Software\Classes\.markdown\OpenWithProgids" "LineGap.Markdown"
+  DeleteRegValue HKCU "Software\Classes\.txt\OpenWithProgids" "LineGap.Text"
+  DeleteRegKey HKCU "Software\Classes\.md\ShellNew"
+  DeleteRegKey HKCU "Software\Classes\.txt\ShellNew"
+!macroend

@@ -1,0 +1,48 @@
+appId: com.liupo.linegap
+productName: 行隙
+copyright: Copyright © 2026 liupo
+directories:
+  output: dist
+  buildResources: build
+asar: true
+npmRebuild: false
+electronLanguages:
+  - zh-CN
+  - en-US
+files:
+  - out/**/*
+  - package.json
+extraResources:
+  - from: resources/themes
+    to: themes
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+  requestedExecutionLevel: asInvoker
+fileAssociations:
+  - ext: md
+    name: LineGap.Markdown
+    description: Markdown 文档
+    role: Editor
+    icon: build/icon.ico
+  - ext: markdown
+    name: LineGap.Markdown
+    description: Markdown 文档
+    role: Editor
+    icon: build/icon.ico
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 行隙
+  uninstallDisplayName: 行隙 ${version}
+  artifactName: LineGap-Setup-${version}.${ext}
+  language: 2052
+  installerLanguages:
+    - zh_CN
+  include: build/installer.nsh

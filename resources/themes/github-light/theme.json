@@ -1,0 +1,10 @@
+{
+  "id": "github-light",
+  "name": "白昼",
+  "author": "liupo",
+  "version": "1.0.0",
+  "dark": false,
+  "description": "GitHub 风格的干净浅色主题",
+  "background": "#ffffff",
+  "swatch": ["#ffffff", "#1f2328", "#0969da"]
+}

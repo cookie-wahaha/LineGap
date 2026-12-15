@@ -1,0 +1,11 @@
+{
+  "id": "paper",
+  "name": "书页",
+  "author": "liupo",
+  "version": "1.0.0",
+  "dark": false,
+  "description": "暖白纸张与衬线字体，适合长文阅读",
+  "fontFamily": "Georgia, 'Noto Serif SC', 'Songti SC', SimSun, serif",
+  "background": "#f7f2e8",
+  "swatch": ["#f7f2e8", "#3a332a", "#8a6d3b"]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "midnight",
+  "name": "夜读",
+  "author": "liupo",
+  "version": "1.0.0",
+  "dark": true,
+  "description": "低对比深色，夜间阅读不刺眼",
+  "background": "#17191d",
+  "swatch": ["#17191d", "#c9ccd1", "#7aa2f7"]
+}

@@ -1,0 +1,25 @@
+:host {
+  --md-bg: #fefefe;
+  --md-fg: #333333;
+  --md-heading: #24272d;
+  --md-muted: #7b8088;
+  --md-link: #1980e6;
+  --md-border: #dddddd;
+  --md-quote-bg: #f6f6f6;
+  --md-code-bg: #f4f6f8;
+  --md-code-block-bg: #f8f9fa;
+  --md-table-head-bg: #eeeeee;
+  --md-mark: #fff3bf;
+}
+
+.markdown-body {
+  padding: 52px 46px 108px;
+}
+
+h1 {
+  letter-spacing: 0.015em;
+}
+
+.markdown-body blockquote {
+  border-left-width: 10px;
+}
