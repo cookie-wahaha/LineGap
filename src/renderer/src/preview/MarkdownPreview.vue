@@ -5,8 +5,10 @@ import baseCss from './base.css?inline'
 import { classifyHref } from '@shared/paths'
 import type { DocumentNote } from '@shared/document'
 import {
+  anchorFromElement,
   locateNotes,
   paragraphOfBlock,
+  type NoteAnchor,
   type NoteSelection,
   type NoteRange
 } from '@renderer/lib/notes'
@@ -43,7 +45,7 @@ const emit = defineEmits<{
   (event: 'notify', message: string, type?: 'info' | 'error'): void
   (event: 'rendered'): void
   (event: 'request-note', selection: NoteSelection, x: number, y: number): void
-  (event: 'toggle-note', id: string, x: number, y: number): void
+  (event: 'toggle-note', id: string, anchor: NoteAnchor): void
 }>()
 
 const scrollEl = ref<HTMLDivElement | null>(null)
@@ -505,8 +507,11 @@ function handleClick(event: MouseEvent): void {
     event.stopPropagation()
     const id = toggle.dataset.noteToggle ?? toggle.dataset.noteId
     if (id) {
-      const rect = toggle.getBoundingClientRect()
-      emit('toggle-note', id, rect.left + rect.width, rect.top)
+      const marks = Array.from(
+        contentEl?.querySelectorAll<HTMLElement>('mark.linegap-note-mark') ?? []
+      )
+      const anchorElement = marks.find((mark) => mark.dataset.noteId === id) ?? toggle
+      emit('toggle-note', id, anchorFromElement(anchorElement))
     }
     return
   }

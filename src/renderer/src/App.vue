@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { classifyHref } from '@shared/paths'
 import { serializeNotesBlock } from '@shared/document'
 import { DEFAULT_SETTINGS } from '@shared/defaults'
@@ -28,8 +28,10 @@ import { resolveFontFamily } from './preview/theme'
 import { countText } from './lib/wordcount'
 import { formatDocument } from './lib/format'
 import {
+  anchorFromElement,
   buildNotesSummary,
   createNote as buildNote,
+  type NoteAnchor,
   type NoteSelection
 } from './lib/notes'
 import type { MenuItem } from './lib/menu'
@@ -61,7 +63,7 @@ const settingsOpen = ref(false)
 const contextMenu = ref<{ x: number; y: number; items: MenuItem[] } | null>(null)
 const pendingSelection = ref<NoteSelection | null>(null)
 const pendingNotePosition = ref<{ x: number; y: number } | null>(null)
-const openNote = ref<{ tabId: string; noteId: string; x: number; y: number } | null>(null)
+const openNote = ref<{ tabId: string; noteId: string; anchor: NoteAnchor } | null>(null)
 const noteDialog = ref<{
   mode: 'create' | 'edit'
   tabId: string
@@ -464,7 +466,7 @@ function handleStickyScroll(event: Event): void {
   closeNoteSticker()
 }
 
-function toggleNote(id: string, x: number, y: number): void {
+function toggleNote(id: string, anchor: NoteAnchor): void {
   const tab = activeTab.value
   if (!tab || !tab.notes.some((item) => item.id === id)) return
 
@@ -473,7 +475,7 @@ function toggleNote(id: string, x: number, y: number): void {
     return
   }
 
-  openNote.value = { tabId: tab.id, noteId: id, x, y }
+  openNote.value = { tabId: tab.id, noteId: id, anchor }
 }
 
 function editNote(id: string, tabId?: string): void {
@@ -515,6 +517,31 @@ async function deleteNote(id: string, tabId?: string): Promise<void> {
   if (noteDialog.value?.noteId === id) noteDialog.value = null
 }
 
+async function openNoteAtHighlight(
+  tabId: string,
+  noteId: string,
+  fallback?: { x: number; y: number }
+): Promise<void> {
+  await nextTick()
+  await new Promise((resolve) => requestAnimationFrame(resolve))
+
+  const preview = document.querySelector('.preview-host')?.shadowRoot
+  const previewMark = Array.from(
+    preview?.querySelectorAll<HTMLElement>('mark.linegap-note-mark') ?? []
+  ).find((element) => element.dataset.noteId === noteId)
+  const editorMark = Array.from(
+    document.querySelectorAll<HTMLElement>('.cm-linegap-note')
+  ).find((element) => element.dataset.noteId === noteId)
+  const element = previewMark ?? editorMark
+
+  const anchor = element
+    ? anchorFromElement(element)
+    : fallback
+      ? { left: fallback.x, top: fallback.y, right: fallback.x, bottom: fallback.y }
+      : null
+  if (anchor) openNote.value = { tabId, noteId, anchor }
+}
+
 function saveNote(text: string): void {
   const dialog = noteDialog.value
   const tab = dialog ? tabs.find((item) => item.id === dialog.tabId) : null
@@ -525,14 +552,7 @@ function saveNote(text: string): void {
     updateNotes(tab.id, [...tab.notes, note])
     const position = pendingNotePosition.value
     pendingNotePosition.value = null
-    if (position) {
-      openNote.value = {
-        tabId: tab.id,
-        noteId: note.id,
-        x: position.x,
-        y: position.y
-      }
-    }
+    void openNoteAtHighlight(tab.id, note.id, position ?? undefined)
   } else if (dialog.mode === 'edit' && dialog.noteId) {
     updateNotes(
       tab.id,
@@ -1396,8 +1416,7 @@ watch(
     <NoteSticker
       v-if="stickyNote"
       :note="stickyNote.note"
-      :x="stickyNote.state.x"
-      :y="stickyNote.state.y"
+      :anchor="stickyNote.state.anchor"
       :can-edit="stickyEditable"
       @edit="editNote(stickyNote.note.id, stickyNote.tab.id)"
       @delete="deleteNote(stickyNote.note.id, stickyNote.tab.id)"

@@ -11,7 +11,7 @@ import {
 } from '@codemirror/view'
 import { indentWithTab } from '@codemirror/commands'
 import type { DocumentNote } from '@shared/document'
-import { locateNotes, type NoteSelection } from '../lib/notes'
+import { anchorFromElement, locateNotes, type NoteAnchor, type NoteSelection } from '../lib/notes'
 import { markdown, markdownLanguage } from '@codemirror/lang-markdown'
 import { java } from '@codemirror/lang-java'
 import { python } from '@codemirror/lang-python'
@@ -50,7 +50,7 @@ const emit = defineEmits<{
   (event: 'save'): void
   (event: 'scroll', ratio: number): void
   (event: 'request-note', selection: NoteSelection, x: number, y: number): void
-  (event: 'toggle-note', id: string, x: number, y: number): void
+  (event: 'toggle-note', id: string, anchor: NoteAnchor): void
 }>()
 
 const root = ref<HTMLDivElement | null>(null)
@@ -133,8 +133,7 @@ function handleNoteClick(event: MouseEvent): void {
   if (!id) return
 
   event.stopPropagation()
-  const rect = target.getBoundingClientRect()
-  emit('toggle-note', id, rect.left + rect.width, rect.top)
+  emit('toggle-note', id, anchorFromElement(target))
 }
 
 function languageExtension(language?: string) {

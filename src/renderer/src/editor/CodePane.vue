@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import CodeMirrorEditor from './CodeMirrorEditor.vue'
-import type { NoteSelection } from '../lib/notes'
+import type { NoteAnchor, NoteSelection } from '../lib/notes'
 import type { Tab } from '../stores/tabs'
 
 const props = defineProps<{
@@ -14,7 +14,7 @@ const emit = defineEmits<{
   (event: 'update:content', value: string): void
   (event: 'save'): void
   (event: 'request-note', selection: NoteSelection, x: number, y: number): void
-  (event: 'toggle-note', id: string, x: number, y: number): void
+  (event: 'toggle-note', id: string, anchor: NoteAnchor): void
 }>()
 
 const editable = computed(() => !props.tab.readOnly && !props.tab.snapshot)
@@ -34,7 +34,7 @@ const editable = computed(() => !props.tab.readOnly && !props.tab.snapshot)
         @update:model-value="(value) => emit('update:content', value)"
         @save="emit('save')"
         @request-note="(selection, x, y) => emit('request-note', selection, x, y)"
-        @toggle-note="(id, x, y) => emit('toggle-note', id, x, y)"
+        @toggle-note="(id, anchor) => emit('toggle-note', id, anchor)"
       />
     </div>
   </section>

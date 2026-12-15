@@ -3,7 +3,7 @@ import { computed, ref, watch } from 'vue'
 import { Check, Save } from '@lucide/vue'
 import MarkdownPreview from '../preview/MarkdownPreview.vue'
 import CodeMirrorEditor from './CodeMirrorEditor.vue'
-import type { NoteSelection } from '../lib/notes'
+import type { NoteAnchor, NoteSelection } from '../lib/notes'
 import type { Tab } from '../stores/tabs'
 
 const props = withDefaults(
@@ -37,7 +37,7 @@ const emit = defineEmits<{
   (event: 'open-image', src: string): void
   (event: 'notify', message: string, type?: 'info' | 'error'): void
   (event: 'request-note', selection: NoteSelection, x: number, y: number): void
-  (event: 'toggle-note', id: string, x: number, y: number): void
+  (event: 'toggle-note', id: string, anchor: NoteAnchor): void
 }>()
 
 const bodyEl = ref<HTMLDivElement | null>(null)
@@ -138,7 +138,7 @@ function onPreviewRendered(): void {
           @save="emit('save')"
           @scroll="onEditorScroll"
           @request-note="(selection, x, y) => emit('request-note', selection, x, y)"
-          @toggle-note="(id, x, y) => emit('toggle-note', id, x, y)"
+          @toggle-note="(id, anchor) => emit('toggle-note', id, anchor)"
         />
       </div>
 
@@ -168,7 +168,7 @@ function onPreviewRendered(): void {
           @notify="(message, type) => emit('notify', message, type)"
           @rendered="onPreviewRendered"
           @request-note="(selection, x, y) => emit('request-note', selection, x, y)"
-          @toggle-note="(id, x, y) => emit('toggle-note', id, x, y)"
+          @toggle-note="(id, anchor) => emit('toggle-note', id, anchor)"
         />
       </div>
     </div>

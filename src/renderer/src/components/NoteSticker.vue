@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import type { DocumentNote } from '@shared/document'
+import type { NoteAnchor } from '../lib/notes'
 
 const props = defineProps<{
   note: DocumentNote
-  x: number
-  y: number
+  anchor: NoteAnchor
   canEdit: boolean
 }>()
 
@@ -15,7 +15,7 @@ defineEmits<{
 }>()
 
 const sticker = ref<HTMLElement | null>(null)
-const position = ref({ x: props.x + 16, y: props.y + 16 })
+const position = ref({ x: props.anchor.left, y: props.anchor.bottom + 6 })
 
 const timeLabel = computed(() => {
   const date = new Date(props.note.updatedAt)
@@ -35,19 +35,26 @@ async function clampPosition(): Promise<void> {
   const element = sticker.value
   if (!element) return
 
+  const gap = 6
   const rect = element.getBoundingClientRect()
+  let x = props.anchor.left
+  let y = props.anchor.bottom + gap
+  if (y + rect.height > window.innerHeight - 10) {
+    y = props.anchor.top - rect.height - gap
+  }
+
   position.value = {
-    x: Math.max(10, Math.min(props.x + 16, window.innerWidth - rect.width - 10)),
-    y: Math.max(10, Math.min(props.y + 16, window.innerHeight - rect.height - 10))
+    x: Math.max(10, Math.min(x, Math.max(10, window.innerWidth - rect.width - 10))),
+    y: Math.max(10, Math.min(y, Math.max(10, window.innerHeight - rect.height - 10)))
   }
 }
 
 onMounted(clampPosition)
 
 watch(
-  () => [props.x, props.y] as const,
+  () => [props.anchor.left, props.anchor.top, props.anchor.bottom] as const,
   () => {
-    position.value = { x: props.x + 16, y: props.y + 16 }
+    position.value = { x: props.anchor.left, y: props.anchor.bottom + 6 }
     void clampPosition()
   }
 )

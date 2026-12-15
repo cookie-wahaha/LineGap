@@ -12,6 +12,19 @@ export interface NoteSelection {
   suffix: string
 }
 
+export interface NoteAnchor {
+  left: number
+  top: number
+  right: number
+  bottom: number
+}
+
+export function anchorFromElement(element: Element): NoteAnchor {
+  const rects = element.getClientRects()
+  const rect = rects.length > 0 ? rects[rects.length - 1] : element.getBoundingClientRect()
+  return { left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom }
+}
+
 const CONTEXT_LENGTH = 48
 
 export function selectionFromContent(
