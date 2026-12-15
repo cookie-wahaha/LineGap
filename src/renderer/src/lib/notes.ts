@@ -194,6 +194,12 @@ export function buildNotesSummary(fileName: string, notes: DocumentNote[]): stri
   return lines.join('\n').trimEnd() + '\n'
 }
 
+export function buildNotesCopyText(notes: DocumentNote[]): string {
+  return notes
+    .map((note) => `${note.quote.trim()}\n\n${note.note.trim()}`)
+    .join('\n\n---\n\n')
+}
+
 export function paragraphOfBlock(element: Element | null): HTMLElement | null {
   if (!element) return null
   const block = element.closest(

@@ -50,6 +50,7 @@ export interface Tab {
   rawNotesBlock?: string | null
   snapshot?: { sourcePath: string; savedAt: string }
   synthetic?: 'history' | 'notesSummary'
+  summaryCopyText?: string
 }
 
 export interface TabsDeps {
@@ -880,7 +881,7 @@ export function createTabsStore(deps: TabsDeps) {
     return tab
   }
 
-  function openSummaryTab(name: string, content: string): Tab {
+  function openSummaryTab(name: string, content: string, copyText = ''): Tab {
     const tab = baseTab({
       path: null,
       name,
@@ -898,6 +899,7 @@ export function createTabsStore(deps: TabsDeps) {
     })
     tab.readOnlyReason = '笔记归档，只读'
     tab.synthetic = 'notesSummary'
+    tab.summaryCopyText = copyText
     addTab(tab)
     return tab
   }

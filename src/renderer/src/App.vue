@@ -29,6 +29,7 @@ import { countText } from './lib/wordcount'
 import { formatDocument } from './lib/format'
 import {
   anchorFromElement,
+  buildNotesCopyText,
   buildNotesSummary,
   createNote as buildNote,
   type NoteAnchor,
@@ -573,8 +574,23 @@ function openNotesSummary(tab: Tab | null = activeTab.value): void {
     return
   }
 
-  openSummaryTab(`${tab.name} · 笔记归档`, buildNotesSummary(tab.name, tab.notes))
+  openSummaryTab(
+    `${tab.name} · 笔记归档`,
+    buildNotesSummary(tab.name, tab.notes),
+    buildNotesCopyText(tab.notes)
+  )
   menuOpen.value = false
+}
+
+async function copySummaryNotes(): Promise<void> {
+  const text = activeTab.value?.summaryCopyText ?? ''
+  if (!text) return
+  try {
+    await navigator.clipboard.writeText(text)
+    toastStore.push('已复制原文和笔记')
+  } catch {
+    toastStore.push('复制失败', 'error')
+  }
 }
 
 async function clearAllNotes(tab: Tab | null = activeTab.value): Promise<void> {
@@ -1280,6 +1296,15 @@ watch(
         @new-text="createDocument('text')"
       />
       <div v-else class="viewer-pane">
+        <button
+          v-if="activeTab.synthetic === 'notesSummary'"
+          class="summary-copy-btn"
+          type="button"
+          title="复制原文和笔记"
+          @click="copySummaryNotes"
+        >
+          复制
+        </button>
         <template v-if="activeTab.kind === 'markdown'">
           <SplitEditor
             v-if="activeTab.mode === 'edit' && !activeTab.readOnly && !activeTab.snapshot"

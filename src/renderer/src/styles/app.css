@@ -152,8 +152,29 @@ button {
 }
 
 .viewer-pane {
+  position: relative;
   flex: 1;
   min-height: 0;
+}
+
+.summary-copy-btn {
+  position: absolute;
+  top: 14px;
+  right: 22px;
+  z-index: 6;
+  height: 28px;
+  padding: 0 14px;
+  border: 1px solid var(--chrome-border);
+  border-radius: 6px;
+  background: var(--chrome-bg);
+  color: var(--chrome-fg);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.summary-copy-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .tabbar {

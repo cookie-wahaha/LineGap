@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { DocumentNote } from '@shared/document'
 import {
+  buildNotesCopyText,
   buildNotesSummary,
   createNote,
   locateNote,
@@ -66,6 +67,15 @@ describe('notes', () => {
     expect(created.note).toBe('我的笔记')
     expect(created.id).toBeTruthy()
     expect(created.createdAt).toBe(created.updatedAt)
+  })
+
+  it('复制文本只包含原文和笔记，不含时间', () => {
+    const text = buildNotesCopyText([
+      note({ quote: '原文一', note: '想法一' }),
+      note({ quote: '原文二\n第二行', note: '想法二' })
+    ])
+    expect(text).toBe('原文一\n\n想法一\n\n---\n\n原文二\n第二行\n\n想法二')
+    expect(text).not.toContain('2026')
   })
 
   it('生成可读的笔记归档', () => {
