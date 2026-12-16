@@ -80,6 +80,30 @@ describe('settings store', () => {
     expect(settings.recent).toEqual(['a', 'b'])
   })
 
+  it('便签颜色和固定样式校验', async () => {
+    const file = await tempFile()
+    await writeFile(
+      file,
+      JSON.stringify({
+        noteHighlightColor: '#FF8800',
+        noteTapeColor: 'white',
+        notePaperColor: '#12abEF',
+        noteFastenerStyle: 'pin'
+      }),
+      'utf8'
+    )
+    const settings = createSettingsStore(file).get()
+    expect(settings.noteHighlightColor).toBe('#ff8800')
+    expect(settings.noteTapeColor).toBe(DEFAULT_SETTINGS.noteTapeColor)
+    expect(settings.notePaperColor).toBe('#12abef')
+    expect(settings.noteFastenerStyle).toBe('pin')
+
+    const store = createSettingsStore(file)
+    store.set({ noteFastenerStyle: 'magic' as never, noteHighlightColor: 'red' })
+    expect(store.get().noteFastenerStyle).toBe('tape')
+    expect(store.get().noteHighlightColor).toBe(DEFAULT_SETTINGS.noteHighlightColor)
+  })
+
   it('设置文件是带缩进的 JSON', async () => {
     const file = await tempFile()
     createSettingsStore(file).set({ theme: 'github-dark' })

@@ -127,6 +127,8 @@ export interface AppInfo {
 
 export type FontFamilySetting = 'theme' | 'system' | 'serif' | 'kai'
 
+export type NoteFastenerStyle = 'tape' | 'pin' | 'clip' | 'none'
+
 export interface WindowBounds {
   width: number
   height: number
@@ -153,6 +155,10 @@ export interface AppSettings {
   splitRatio: number
   restoreSession: boolean
   autoSave: boolean
+  noteHighlightColor: string
+  noteTapeColor: string
+  notePaperColor: string
+  noteFastenerStyle: NoteFastenerStyle
   lastSaveDir: string | null
   recent: string[]
   lastSession: SessionState

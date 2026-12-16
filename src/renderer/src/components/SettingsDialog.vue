@@ -8,7 +8,12 @@ import {
   Palette,
   X
 } from '@lucide/vue'
-import type { AppSettings, FontFamilySetting, ThemeMeta } from '@shared/types'
+import type {
+  AppSettings,
+  FontFamilySetting,
+  NoteFastenerStyle,
+  ThemeMeta
+} from '@shared/types'
 import SliderRow from './SliderRow.vue'
 
 const props = defineProps<{
@@ -27,8 +32,26 @@ const emit = defineEmits<{
   (event: 'open-folder'): void
   (event: 'open-default-apps'): void
   (event: 'refresh-integration'): void
+  (event: 'reset-notes'): void
   (event: 'reset'): void
 }>()
+
+const fastenerStyles: Array<{ id: NoteFastenerStyle; label: string }> = [
+  { id: 'tape', label: '胶带' },
+  { id: 'pin', label: '图钉' },
+  { id: 'clip', label: '回形针' },
+  { id: 'none', label: '无' }
+]
+
+function updateNoteColor(
+  key: 'noteHighlightColor' | 'noteTapeColor' | 'notePaperColor',
+  event: Event
+): void {
+  const value = (event.target as HTMLInputElement).value
+  if (key === 'noteHighlightColor') emit('update', { noteHighlightColor: value })
+  else if (key === 'noteTapeColor') emit('update', { noteTapeColor: value })
+  else emit('update', { notePaperColor: value })
+}
 
 function swatches(theme: ThemeMeta): [string, string, string] {
   return (
@@ -167,6 +190,102 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
               <span class="switch-track"></span>
             </span>
           </label>
+        </section>
+
+        <section class="settings-section">
+          <div class="settings-section-title">
+            <span>便签</span>
+            <div class="settings-inline-actions">
+              <button class="text-action" type="button" @click="emit('reset-notes')">
+                恢复默认
+              </button>
+            </div>
+          </div>
+          <div class="note-color-grid">
+            <label class="note-color-row">
+              <span>标记颜色</span>
+              <input
+                type="color"
+                :value="settings.noteHighlightColor"
+                @input="updateNoteColor('noteHighlightColor', $event)"
+              />
+            </label>
+            <label class="note-color-row">
+              <span>固定颜色</span>
+              <input
+                type="color"
+                :value="settings.noteTapeColor"
+                @input="updateNoteColor('noteTapeColor', $event)"
+              />
+            </label>
+            <label class="note-color-row">
+              <span>便签纸颜色</span>
+              <input
+                type="color"
+                :value="settings.notePaperColor"
+                @input="updateNoteColor('notePaperColor', $event)"
+              />
+            </label>
+          </div>
+          <div class="fastener-row">
+            <label
+              v-for="style in fastenerStyles"
+              :key="style.id"
+              class="fastener-option"
+              :class="{ selected: settings.noteFastenerStyle === style.id }"
+            >
+              <input
+                class="fastener-radio"
+                type="radio"
+                name="note-fastener"
+                :value="style.id"
+                :checked="settings.noteFastenerStyle === style.id"
+                @change="emit('update', { noteFastenerStyle: style.id })"
+              />
+              <span class="fastener-label">{{ style.label }}</span>
+              <span
+                class="fastener-preview"
+                :style="{
+                  '--preview-paper': settings.notePaperColor,
+                  '--preview-fastener': settings.noteTapeColor
+                }"
+              >
+                <span class="fastener-paper"></span>
+                <span v-if="style.id === 'tape'" class="fastener-tape"></span>
+                <svg
+                  v-else-if="style.id === 'pin'"
+                  class="fastener-pin"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="6" r="4" fill="currentColor" />
+                  <path d="M10 9h4l1.6 6h-7.2L10 9Z" fill="currentColor" />
+                  <path
+                    d="M12 15v7"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                <svg
+                  v-else-if="style.id === 'clip'"
+                  class="fastener-clip"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+            </label>
+          </div>
         </section>
 
         <section class="settings-section">

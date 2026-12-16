@@ -601,4 +601,18 @@ describe('tabs store', () => {
     expect(store.tabs[0].mode).toBe('edit')
     expect(store.isDirty(store.tabs[0])).toBe(true)
   })
+
+  it('可以拖动调整标签顺序', async () => {
+    const store = createTabsStore(createDeps())
+    await store.openPaths(['C:\\docs\\a.md', 'C:\\docs\\b.md', 'C:\\docs\\c.md'])
+    const [a, b, c] = store.tabs
+    store.reorderTab(c.id, a.id, 'before')
+    expect(store.tabs.map((tab) => tab.name)).toEqual(['c.md', 'a.md', 'b.md'])
+    store.reorderTab(c.id, b.id, 'after')
+    expect(store.tabs.map((tab) => tab.name)).toEqual(['a.md', 'b.md', 'c.md'])
+    store.reorderTab(a.id, c.id, 'after')
+    expect(store.tabs.map((tab) => tab.name)).toEqual(['b.md', 'c.md', 'a.md'])
+    store.reorderTab(b.id, c.id, 'before')
+    expect(store.tabs.map((tab) => tab.name)).toEqual(['b.md', 'c.md', 'a.md'])
+  })
 })

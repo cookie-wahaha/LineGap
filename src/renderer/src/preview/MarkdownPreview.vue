@@ -239,14 +239,14 @@ const NOTE_STYLE = `
 .linegap-note-mark {
   padding: 1px 0;
   border-radius: 2px;
-  background: rgba(250, 204, 21, 0.42);
+  background: color-mix(in srgb, var(--note-mark-color, #facc15) 42%, transparent);
   color: inherit;
-  box-shadow: inset 0 -2px 0 rgba(217, 119, 6, 0.55);
+  box-shadow: inset 0 -2px 0 var(--note-mark-color, #facc15);
   cursor: pointer;
 }
 .linegap-dark .linegap-note-mark {
-  background: rgba(217, 119, 6, 0.35);
-  box-shadow: inset 0 -2px 0 rgba(245, 158, 11, 0.8);
+  background: color-mix(in srgb, var(--note-mark-color, #facc15) 36%, transparent);
+  box-shadow: inset 0 -2px 0 var(--note-mark-color, #facc15);
 }
 .linegap-note-marker {
   display: inline-flex;
@@ -258,7 +258,7 @@ const NOTE_STYLE = `
   padding: 0;
   border: 0;
   border-radius: 4px 4px 4px 1px;
-  background: #f59e0b;
+  background: var(--note-mark-color, #facc15);
   vertical-align: super;
   cursor: pointer;
   transition: transform 0.12s ease, background 0.12s ease;
@@ -268,20 +268,20 @@ const NOTE_STYLE = `
   width: 7px;
   height: 1.5px;
   border-radius: 1px;
-  background: #fff;
-  box-shadow: 0 -3px 0 #fff, 0 3px 0 #fff;
+  background: var(--note-mark-contrast, #fff);
+  box-shadow: 0 -3px 0 var(--note-mark-contrast, #fff), 0 3px 0 var(--note-mark-contrast, #fff);
 }
 .linegap-note-marker:hover,
 .linegap-note-marker.is-expanded {
-  background: #d97706;
+  background: color-mix(in srgb, var(--note-mark-color, #facc15) 78%, black);
   transform: translateY(-1px);
 }
 .linegap-note-mark.is-active {
-  background: rgba(251, 191, 36, 0.72);
-  box-shadow: inset 0 -2px 0 #b45309;
+  background: color-mix(in srgb, var(--note-mark-color, #facc15) 68%, transparent);
+  box-shadow: inset 0 -2px 0 var(--note-mark-color, #facc15);
 }
 .linegap-dark .linegap-note-mark.is-active {
-  background: rgba(245, 158, 11, 0.52);
+  background: color-mix(in srgb, var(--note-mark-color, #facc15) 56%, transparent);
 }
 `
 

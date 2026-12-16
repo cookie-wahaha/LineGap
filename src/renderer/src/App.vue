@@ -26,6 +26,7 @@ import NoteSticker from './components/NoteSticker.vue'
 import MarkdownPreview from './preview/MarkdownPreview.vue'
 import { resolveFontFamily } from './preview/theme'
 import { countText } from './lib/wordcount'
+import { contrastColor } from './lib/colors'
 import { formatDocument } from './lib/format'
 import {
   anchorFromElement,
@@ -149,6 +150,7 @@ const {
   openPaths,
   newTab,
   activate,
+  reorderTab,
   closeTab,
   updateContent,
   updateNotes,
@@ -188,6 +190,7 @@ const themeCss = computed(() => currentTheme.value?.css ?? '')
 const resolvedFontFamily = computed(() =>
   resolveFontFamily(currentTheme.value, settings.fontFamily)
 )
+const noteMarkContrast = computed(() => contrastColor(settings.noteHighlightColor))
 
 const hasActiveTab = computed(() => activeTab.value !== null)
 const canEdit = computed(() => Boolean(activeTab.value && !activeTab.value.readOnly))
@@ -926,10 +929,23 @@ function resetSettings(): void {
     fontFamily: DEFAULT_SETTINGS.fontFamily,
     splitRatio: DEFAULT_SETTINGS.splitRatio,
     restoreSession: DEFAULT_SETTINGS.restoreSession,
-    autoSave: DEFAULT_SETTINGS.autoSave
+    autoSave: DEFAULT_SETTINGS.autoSave,
+    noteHighlightColor: DEFAULT_SETTINGS.noteHighlightColor,
+    noteTapeColor: DEFAULT_SETTINGS.noteTapeColor,
+    notePaperColor: DEFAULT_SETTINGS.notePaperColor,
+    noteFastenerStyle: DEFAULT_SETTINGS.noteFastenerStyle
   })
   themesStore.select('classic')
   toastStore.push('已恢复默认设置')
+}
+
+function resetNoteSettings(): void {
+  settingsStore.patch({
+    noteHighlightColor: DEFAULT_SETTINGS.noteHighlightColor,
+    noteTapeColor: DEFAULT_SETTINGS.noteTapeColor,
+    notePaperColor: DEFAULT_SETTINGS.notePaperColor,
+    noteFastenerStyle: DEFAULT_SETTINGS.noteFastenerStyle
+  })
 }
 
 async function openDefaultAppsSettings(): Promise<void> {
@@ -1253,6 +1269,12 @@ watch(
   <div
     class="app-shell"
     :class="{ 'is-dark': themeDark }"
+    :style="{
+      '--note-mark-color': settings.noteHighlightColor,
+      '--note-fastener-color': settings.noteTapeColor,
+      '--note-paper-color': settings.notePaperColor,
+      '--note-mark-contrast': noteMarkContrast
+    }"
     @dragover.prevent
     @drop.prevent="handleDrop"
   >
@@ -1276,6 +1298,7 @@ watch(
       @close="closeTab"
       @new-text="createDocument('text')"
       @menu="handleTabMenu"
+      @reorder="reorderTab"
     />
 
     <ExternalChangeBanner
@@ -1418,6 +1441,7 @@ watch(
       :themes="availableThemes"
       :selected-theme-id="selectedThemeId"
       :version="version"
+      @reset-notes="resetNoteSettings"
       @refresh-integration="refreshIntegration"
       @close="closeSettings"
       @update="updateSettings"
@@ -1443,6 +1467,9 @@ watch(
       :note="stickyNote.note"
       :anchor="stickyNote.state.anchor"
       :can-edit="stickyEditable"
+      :paper-color="settings.notePaperColor"
+      :fastener-color="settings.noteTapeColor"
+      :fastener-style="settings.noteFastenerStyle"
       @edit="editNote(stickyNote.note.id, stickyNote.tab.id)"
       @delete="deleteNote(stickyNote.note.id, stickyNote.tab.id)"
     />

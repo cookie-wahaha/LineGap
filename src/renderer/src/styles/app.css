@@ -210,9 +210,33 @@ button {
   border-radius: 7px 7px 0 0;
   color: var(--chrome-muted);
   font-size: 12px;
-  cursor: default;
+  cursor: grab;
   outline: none;
   user-select: none;
+}
+
+.tab.dragging {
+  opacity: 0.45;
+}
+
+.tab.drop-before::before,
+.tab.drop-after::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  z-index: 3;
+}
+
+.tab.drop-before::before {
+  left: -3px;
+}
+
+.tab.drop-after::after {
+  right: -3px;
 }
 
 .tab:hover {
@@ -1552,6 +1576,116 @@ button {
 
 .default-app-status {
   margin-top: 0;
+}
+
+.note-color-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.note-color-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--chrome-border);
+  border-radius: 8px;
+  color: var(--chrome-fg);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.note-color-row input[type='color'] {
+  width: 28px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.fastener-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.fastener-option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 7px 8px;
+  border: 1px solid var(--chrome-border);
+  border-radius: 8px;
+  color: var(--chrome-fg);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.fastener-option.selected {
+  border-color: var(--accent);
+  background: rgba(47, 111, 237, 0.06);
+}
+
+.fastener-radio {
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.fastener-label {
+  white-space: nowrap;
+}
+
+.fastener-preview {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 46px;
+  height: 34px;
+  margin-left: auto;
+  padding-bottom: 4px;
+  flex: 0 0 auto;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--preview-paper) 40%, var(--chrome-bg));
+}
+
+.fastener-paper {
+  width: 30px;
+  height: 22px;
+  border-radius: 1px;
+  background: var(--preview-paper);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+  transform: rotate(-2deg);
+}
+
+.fastener-tape,
+.fastener-pin,
+.fastener-clip {
+  position: absolute;
+  left: 50%;
+  top: 2px;
+  transform: translateX(-50%);
+}
+
+.fastener-tape {
+  width: 26px;
+  height: 8px;
+  background: color-mix(in srgb, var(--preview-fastener) 72%, transparent);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  transform: translateX(-50%) rotate(2deg);
+}
+
+.fastener-pin,
+.fastener-clip {
+  width: 20px;
+  height: 20px;
+  color: var(--preview-fastener);
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
 }
 
 .about-row {

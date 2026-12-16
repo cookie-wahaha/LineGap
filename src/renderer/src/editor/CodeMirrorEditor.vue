@@ -198,14 +198,14 @@ const baseTheme = EditorView.theme({
     padding: '0 14px 0 18px'
   },
   '.cm-linegap-note': {
-    backgroundColor: 'rgba(250, 204, 21, 0.38)',
-    boxShadow: 'inset 0 -2px 0 rgba(217, 119, 6, 0.55)',
+    backgroundColor: 'color-mix(in srgb, var(--note-mark-color, #facc15) 38%, transparent)',
+    boxShadow: 'inset 0 -2px 0 var(--note-mark-color, #facc15)',
     borderRadius: '2px',
     cursor: 'pointer'
   },
   '.cm-linegap-note-active': {
-    backgroundColor: 'rgba(251, 191, 36, 0.72)',
-    boxShadow: 'inset 0 -2px 0 #b45309'
+    backgroundColor: 'color-mix(in srgb, var(--note-mark-color, #facc15) 68%, transparent)',
+    boxShadow: 'inset 0 -2px 0 var(--note-mark-color, #facc15)'
   }
 })
 

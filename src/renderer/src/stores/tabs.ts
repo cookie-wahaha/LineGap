@@ -254,6 +254,22 @@ export function createTabsStore(deps: TabsDeps) {
     }
   }
 
+  function reorderTab(
+    dragId: string,
+    targetId: string,
+    position: 'before' | 'after'
+  ): void {
+    if (dragId === targetId) return
+    const from = tabs.findIndex((tab) => tab.id === dragId)
+    if (from < 0) return
+    if (!tabs.some((tab) => tab.id === targetId)) return
+
+    const [moved] = tabs.splice(from, 1)
+    const targetIndex = tabs.findIndex((tab) => tab.id === targetId)
+    const insertAt = position === 'before' ? targetIndex : targetIndex + 1
+    tabs.splice(insertAt, 0, moved)
+  }
+
   function clearTimer(map: Map<string, ReturnType<typeof setTimeout>>, id: string): void {
     const timer = map.get(id)
     if (timer) {
@@ -913,6 +929,7 @@ export function createTabsStore(deps: TabsDeps) {
     openPaths,
     newTab,
     activate,
+    reorderTab,
     closeTab,
     removeTab,
     updateContent,

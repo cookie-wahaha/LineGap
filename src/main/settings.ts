@@ -4,6 +4,7 @@ import { DEFAULT_SETTINGS } from '@shared/defaults'
 import type {
   AppSettings,
   FontFamilySetting,
+  NoteFastenerStyle,
   SessionState,
   WindowBounds
 } from '@shared/types'
@@ -17,6 +18,11 @@ export interface SettingsStore {
 }
 
 const FONT_FAMILIES: FontFamilySetting[] = ['theme', 'system', 'serif', 'kai']
+const FASTENER_STYLES: NoteFastenerStyle[] = ['tape', 'pin', 'clip', 'none']
+
+function normalizeHexColor(value: unknown, fallback: string): string {
+  return typeof value === 'string' && /^#[0-9a-fA-F]{6}$/.test(value) ? value.toLowerCase() : fallback
+}
 
 function cloneDefaults(): AppSettings {
   return structuredClone(DEFAULT_SETTINGS)
@@ -69,6 +75,15 @@ export function normalizeSettings(value: unknown): AppSettings {
         ? raw.restoreSession
         : DEFAULT_SETTINGS.restoreSession,
     autoSave: typeof raw.autoSave === 'boolean' ? raw.autoSave : DEFAULT_SETTINGS.autoSave,
+    noteHighlightColor: normalizeHexColor(
+      raw.noteHighlightColor,
+      DEFAULT_SETTINGS.noteHighlightColor
+    ),
+    noteTapeColor: normalizeHexColor(raw.noteTapeColor, DEFAULT_SETTINGS.noteTapeColor),
+    notePaperColor: normalizeHexColor(raw.notePaperColor, DEFAULT_SETTINGS.notePaperColor),
+    noteFastenerStyle: FASTENER_STYLES.includes(raw.noteFastenerStyle as NoteFastenerStyle)
+      ? (raw.noteFastenerStyle as NoteFastenerStyle)
+      : DEFAULT_SETTINGS.noteFastenerStyle,
     lastSaveDir: typeof raw.lastSaveDir === 'string' && raw.lastSaveDir ? raw.lastSaveDir : null,
     recent: stringArray(raw.recent).slice(0, 12),
     lastSession: normalizeSession(raw.lastSession),
