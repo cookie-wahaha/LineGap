@@ -20,7 +20,8 @@ defineEmits<{
 }>()
 
 const sticker = ref<HTMLElement | null>(null)
-const position = ref({ x: props.anchor.left, y: props.anchor.bottom + 6 })
+const anchorCenterX = (props.anchor.left + props.anchor.right) / 2
+const position = ref({ x: Math.max(10, anchorCenterX - 129), y: props.anchor.bottom + 6 })
 const fastenerLeft = ref(0)
 const placement = ref<'below' | 'above'>('below')
 
@@ -54,7 +55,8 @@ async function clampPosition(): Promise<void> {
   const gap = 6
   const rect = element.getBoundingClientRect()
   const width = element.offsetWidth || rect.width
-  let x = props.anchor.left
+  const centerX = (props.anchor.left + props.anchor.right) / 2
+  let x = centerX - width / 2
   let y = props.anchor.bottom + gap
   let nextPlacement: 'below' | 'above' = 'below'
 
@@ -63,14 +65,16 @@ async function clampPosition(): Promise<void> {
     nextPlacement = 'above'
   }
 
-  x = Math.max(10, Math.min(x, Math.max(10, window.innerWidth - rect.width - 10)))
+  x = Math.max(10, Math.min(x, Math.max(10, window.innerWidth - width - 10)))
   y = Math.max(10, Math.min(y, Math.max(10, window.innerHeight - rect.height - 10)))
   position.value = { x, y }
   placement.value = nextPlacement
 
   const fw = fastenerWidth()
-  const offset = props.anchor.left - x
-  fastenerLeft.value = fw ? Math.max(0, Math.min(offset, Math.max(0, width - fw))) : 0
+  const centerOffset = centerX - x
+  fastenerLeft.value = fw
+    ? Math.max(0, Math.min(centerOffset - fw / 2, Math.max(0, width - fw)))
+    : 0
 }
 
 onMounted(clampPosition)
@@ -85,7 +89,8 @@ watch(
     props.fastenerColor
   ],
   () => {
-    position.value = { x: props.anchor.left, y: props.anchor.bottom + 6 }
+    const centerX = (props.anchor.left + props.anchor.right) / 2
+    position.value = { x: Math.max(10, centerX - 129), y: props.anchor.bottom + 6 }
     void clampPosition()
   }
 )
